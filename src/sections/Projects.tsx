@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { ExternalLink, Layers, Sparkles, FileCode } from 'lucide-react';
 import type { Project } from '../data/portfolio';
-import { PORTFOLIO_DATA } from '../data/portfolio';
+import { PORTFOLIO_DATA, projectIndex } from '../data/portfolio';
 import { GithubIcon } from '../components/Icons';
 
 interface ProjectsProps {
@@ -10,6 +10,14 @@ interface ProjectsProps {
 
 export const Projects: React.FC<ProjectsProps> = ({ onSelectProjectCaseStudy }) => {
   const [activeFilter, setActiveFilter] = useState<string>('ALL');
+
+  const [query, setQuery] = useState('');
+  const term = query.trim().toLowerCase();
+  const matches = (p: Pick<Project, 'name' | 'shortDescription' | 'technologies'>) =>
+    [p.name, p.shortDescription, ...p.technologies].join(' ').toLowerCase().includes(term);
+  const archive = activeFilter === 'ALL' || activeFilter === 'EXPERIMENTS'
+    ? projectIndex.filter((entry) => entry.name.toLowerCase().includes(term))
+    : [];
 
   const filterCategories = [
     'ALL',
@@ -25,12 +33,14 @@ export const Projects: React.FC<ProjectsProps> = ({ onSelectProjectCaseStudy }) 
   const allOther = PORTFOLIO_DATA.otherProjects;
 
   const filteredFeatured = allFeatured.filter((p) => {
+    if (!matches(p)) return false;
     if (activeFilter === 'ALL') return true;
     if (activeFilter === 'EXPERIMENTS') return false;
     return p.category === activeFilter;
   });
 
   const filteredOther = allOther.filter((p) => {
+    if (!matches(p)) return false;
     if (activeFilter === 'ALL' || activeFilter === 'EXPERIMENTS') return true;
     return p.category === activeFilter;
   });
@@ -56,7 +66,6 @@ export const Projects: React.FC<ProjectsProps> = ({ onSelectProjectCaseStudy }) 
         
         {/* Section Header */}
         <div className="flex items-center space-x-2 text-xs font-mono text-cyan-400 mb-2">
-          <span>03 /</span>
           <span className="uppercase tracking-widest">PORTFOLIO WORK</span>
         </div>
 
@@ -77,6 +86,7 @@ export const Projects: React.FC<ProjectsProps> = ({ onSelectProjectCaseStudy }) 
               return (
                 <button
                   key={cat}
+                  aria-pressed={isActive}
                   onClick={() => setActiveFilter(cat)}
                   className={`px-3 py-1.5 rounded-xl text-xs font-mono transition-all ${
                     isActive
@@ -91,8 +101,19 @@ export const Projects: React.FC<ProjectsProps> = ({ onSelectProjectCaseStudy }) 
           </div>
         </div>
 
-        {/* Featured Projects Grid */}
-        {(activeFilter === 'ALL' || activeFilter !== 'EXPERIMENTS') && (
+        <label className="mb-6 block max-w-lg text-sm text-slate-300">
+          Search projects
+          <input type="search" value={query} onChange={(event) => setQuery(event.target.value)}
+            placeholder="Project name, technology or keyword"
+            className="mt-2 block w-full rounded-xl border border-slate-700 bg-slate-900 px-4 py-3 text-slate-100 focus:border-cyan-400" />
+        </label>
+        <p aria-live="polite" className="mb-5 text-sm text-slate-400">
+          {filteredFeatured.length + filteredOther.length + archive.length} matching entries
+        </p>
+        {!(filteredFeatured.length || filteredOther.length || archive.length) && (
+          <button className="text-cyan-300 underline" onClick={() => { setActiveFilter('ALL'); setQuery(''); }}>Clear search and filters</button>
+        )}
+        {filteredFeatured.length > 0 && (
           <div className="space-y-8 mb-16">
             <div className="flex items-center space-x-2 text-xs font-mono text-slate-400 uppercase tracking-wider">
               <Sparkles className="w-3.5 h-3.5 text-cyan-400" />
@@ -196,13 +217,13 @@ export const Projects: React.FC<ProjectsProps> = ({ onSelectProjectCaseStudy }) 
         )}
 
         {/* Secondary Grid — Experiments & Other Builds */}
-        <div className="space-y-6">
+        {filteredOther.length > 0 && <div className="space-y-6">
           <div className="flex items-center justify-between border-t border-slate-800 pt-8">
             <div className="flex items-center space-x-2 text-xs font-mono text-slate-400 uppercase tracking-wider">
               <FileCode className="w-3.5 h-3.5 text-amber-400" />
               <span>EXPERIMENTS & OTHER BUILDS ({filteredOther.length})</span>
             </div>
-            <span className="text-xs font-mono text-slate-500">Categorized Prototypes & Concepts</span>
+
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -235,11 +256,24 @@ export const Projects: React.FC<ProjectsProps> = ({ onSelectProjectCaseStudy }) 
                     </span>
                   ))}
                 </div>
+                {(exp.githubUrl || exp.liveUrl) && <div className="flex gap-4 text-xs font-semibold text-cyan-300">
+                  {exp.liveUrl && <a href={exp.liveUrl} target="_blank" rel="noreferrer" aria-label={exp.name + ' demo'}>Open demo ↗</a>}
+                  {exp.githubUrl && <a href={exp.githubUrl} target="_blank" rel="noreferrer" aria-label={exp.name + ' repository'}>GitHub ↗</a>}
+                </div>}
               </div>
             ))}
           </div>
-        </div>
-
+        </div>}
+        {archive.length > 0 && (
+          <details key={term ? 'search' : 'browse'} open={term ? true : undefined} className="mt-8 rounded-xl border border-slate-800 p-5">
+            <summary className="cursor-pointer font-semibold text-slate-200">More projects ({archive.length})</summary>
+            <ul className="mt-4 grid gap-3 text-sm text-slate-300 sm:grid-cols-2 lg:grid-cols-3">
+              {archive.map(({ name, url }) => <li key={name}>{url
+                ? <a className="text-cyan-300 hover:underline" href={url} target="_blank" rel="noreferrer">{name} ↗</a>
+                : name}</li>)}
+            </ul>
+          </details>
+        )}
       </div>
     </section>
   );

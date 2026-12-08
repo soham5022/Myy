@@ -248,6 +248,35 @@ export const PORTFOLIO_DATA: PortfolioData = {
       },
     },
     {
+      id: 'sports-xtreme',
+      name: 'Sports Xtreme · Live Championship',
+      category: 'FULL STACK',
+      status: 'BUILT',
+      statusLabel: 'Live · Delivered',
+      shortDescription: 'Follow public scoreboards, knockout brackets and results for the Navi Mumbai Sports Championship.',
+      problem: 'Players and spectators need up-to-date scores and fixtures across multiple sports.',
+      solution: 'A shared championship site connects umpire scoring with public brackets, fixtures and results.',
+      technologies: ["React","TypeScript","Supabase"],
+      githubUrl: 'https://github.com/soham5022/NAVI-MUMBAI-SPORTS-CHAMPIONSHIP-2026-27',
+      liveUrl: 'https://navi-mumbai-sports-championship-202.vercel.app/',
+      featured: true,
+    },
+    {
+      id: 'smart-waste',
+      name: 'Smart Waste Segregation IoT',
+      category: 'ROBOTICS',
+      status: 'PROTOTYPE',
+      statusLabel: 'Prototype',
+      shortDescription: 'Automated waste segregation concept utilizing sensors and microcontroller logic to separate wet and dry waste.',
+      problem: 'Manual waste segregation at municipal collection bins is inefficient and health-hazardous.',
+      solution: 'Prototyped a sensor-driven sorting mechanism using moisture and inductive sensors linked to servo actuators.',
+      technologies: ['C++', 'Arduino / Microcontroller', 'Sensors', 'Hardware Prototype'],
+      featured: true,
+    },
+  ],
+
+  otherProjects: [
+    {
       id: 'dealerpayout',
       name: 'DealerPayout',
       category: 'SAAS',
@@ -257,7 +286,7 @@ export const PORTFOLIO_DATA: PortfolioData = {
       problem: 'Car dealerships struggle to track loan application statuses across multiple banking partners and often lose track of due payout commissions.',
       solution: 'Designing a centralized B2B dashboard for loan application lifecycle management, bank partner communication, and automated commission payout tracking.',
       technologies: ['React', 'TypeScript', 'Tailwind CSS', 'Supabase'],
-      featured: true,
+      featured: false,
       caseStudy: {
         problemDetailed: 'Auto dealerships submit finance applications to various banks/NBFCs via fragmented channels, leading to delayed approvals, poor visibility, and uncollected commission payouts.',
         ideaDetailed: 'Build a multi-tenant dealership portal where sales executives can track loan stages, view partner payout slabs, and manage payout disbursements transparently.',
@@ -288,7 +317,7 @@ export const PORTFOLIO_DATA: PortfolioData = {
       problem: 'College event announcements and club registrations are scattered across unofficial chat groups and social media channels, leading to missed events and poor student participation.',
       solution: 'Building a centralized web platform for students to discover campus events, register seamlessly, and for student clubs to manage member rosters.',
       technologies: ['React', 'TypeScript', 'Tailwind CSS', 'Node.js', 'REST APIs'],
-      featured: true,
+      featured: false,
       caseStudy: {
         problemDetailed: 'Students miss out on valuable technical workshops, cultural fests, and club activities due to unstructured communication across scattered messaging apps.',
         ideaDetailed: 'Develop an official campus event hub featuring an interactive event calendar, club admin portals, instant RSVP passes, and announcement feeds.',
@@ -319,7 +348,7 @@ export const PORTFOLIO_DATA: PortfolioData = {
       problem: 'Cloud AI services lack local context over project files, require internet connectivity, and don\'t provide offline system control tools.',
       solution: 'Created an extensible terminal-based assistant that leverages local LLM engines (Ollama, Llama, Qwen) to query local files, execute system tasks, and provide voice audio feedback.',
       technologies: ['Python', 'Ollama', 'Llama 3', 'Qwen', 'Voice TTS', 'File Search', 'Computer Automation'],
-      featured: true,
+      featured: false,
       caseStudy: {
         problemDetailed: 'Developers need an offline, privacy-first local AI assistant that can index local codebases, search local files, and run system tasks directly from the terminal.',
         ideaDetailed: 'Build a CLI assistant powered by local open-source models with custom tool routing for system commands, file indexing, and text-to-speech feedback.',
@@ -350,7 +379,7 @@ export const PORTFOLIO_DATA: PortfolioData = {
       problem: 'Autonomous ground navigation in unstructured outdoor or indoor environments often requires expensive sensors like LiDAR, limiting accessibility for low-cost robotic platforms.',
       solution: 'Developed a vision-first perception and navigation pipeline that utilizes visual geometry and image segmentation to identify traversable paths and steer around obstacles.',
       technologies: ['Computer Vision', 'Python', 'OpenCV', 'Robotics', 'Path Planning', 'SLAM concepts'],
-      featured: true,
+      featured: false,
       caseStudy: {
         problemDetailed: 'Low-cost robotic ground vehicles need reliable navigation capabilities using simple camera inputs without heavy hardware constraints.',
         ideaDetailed: 'Design a modular computer vision software pipeline that processes camera video frames, identifies path boundaries, detects spatial obstacles, and calculates steering vector outputs.',
@@ -370,21 +399,6 @@ export const PORTFOLIO_DATA: PortfolioData = {
         ],
         currentStatusDetailed: 'Built as an experimental prototype and learning research project in computer vision robotics.',
       },
-    },
-  ],
-
-  otherProjects: [
-    {
-      id: 'sports-xtreme',
-      name: 'Sports Xtreme · Live Championship',
-      category: 'FULL STACK',
-      status: 'PROTOTYPE',
-      statusLabel: 'Prototype',
-      shortDescription: 'Follow public scoreboards, knockout brackets and results for the Navi Mumbai Sports Championship.',
-      technologies: ["React","TypeScript","Supabase"],
-      githubUrl: 'https://github.com/soham5022/NAVI-MUMBAI-SPORTS-CHAMPIONSHIP-2026-27',
-      liveUrl: 'https://navi-mumbai-sports-championship-202.vercel.app/',
-      featured: false,
     },
     {
       id: 'careeros',
@@ -473,18 +487,6 @@ export const PORTFOLIO_DATA: PortfolioData = {
       shortDescription: 'Explore travel packages, plan a day-by-day itinerary and try the demo booking flow.',
       technologies: ["React","Express","MongoDB"],
       githubUrl: 'https://github.com/soham5022/VAYORA',
-      featured: false,
-    },
-    {
-      id: 'smart-waste',
-      name: 'Smart Waste Segregation IoT',
-      category: 'ROBOTICS',
-      status: 'PROTOTYPE',
-      statusLabel: 'Prototype',
-      shortDescription: 'Automated waste segregation concept utilizing sensors and microcontroller logic to separate wet and dry waste.',
-      problem: 'Manual waste segregation at municipal collection bins is inefficient and health-hazardous.',
-      solution: 'Prototyped a sensor-driven sorting mechanism using moisture and inductive sensors linked to servo actuators.',
-      technologies: ['C++', 'Arduino / Microcontroller', 'Sensors', 'Hardware Prototype'],
       featured: false,
     },
     {
@@ -691,3 +693,4 @@ export const projectIndex: { name: string; url?: string }[] = [
   { name: 'The Little Things', url: 'https://github.com/soham5022/The-Little-Things' },
   { name: 'Weather Website' },
 ];
+

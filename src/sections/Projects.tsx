@@ -11,6 +11,7 @@ interface ProjectsProps {
 export const Projects: React.FC<ProjectsProps> = ({ onSelectProjectCaseStudy }) => {
   const [activeFilter, setActiveFilter] = useState<string>('ALL');
 
+  const [expanded, setExpanded] = useState(false);
   const [query, setQuery] = useState('');
   const term = query.trim().toLowerCase();
   const matches = (p: Pick<Project, 'name' | 'shortDescription' | 'technologies'>) =>
@@ -44,6 +45,10 @@ export const Projects: React.FC<ProjectsProps> = ({ onSelectProjectCaseStudy }) 
     if (activeFilter === 'ALL' || activeFilter === 'EXPERIMENTS') return true;
     return p.category === activeFilter;
   });
+
+  const moreCount = filteredOther.length + archive.length;
+  const visibleCards = expanded ? filteredOther : filteredOther.slice(0, 3);
+  const visibleNames = expanded ? archive : archive.slice(0, Math.max(0, 3 - visibleCards.length));
 
   const getStatusBadgeClass = (status: string) => {
     switch (status) {
@@ -87,7 +92,7 @@ export const Projects: React.FC<ProjectsProps> = ({ onSelectProjectCaseStudy }) 
                 <button
                   key={cat}
                   aria-pressed={isActive}
-                  onClick={() => setActiveFilter(cat)}
+                  onClick={() => { setActiveFilter(cat); setExpanded(false); }}
                   className={`px-3 py-1.5 rounded-xl text-xs font-mono transition-all ${
                     isActive
                       ? 'bg-cyan-500 text-slate-950 font-bold shadow-md shadow-cyan-500/20'
@@ -103,7 +108,7 @@ export const Projects: React.FC<ProjectsProps> = ({ onSelectProjectCaseStudy }) 
 
         <label className="mb-6 block max-w-lg text-sm text-slate-300">
           Search projects
-          <input type="search" value={query} onChange={(event) => setQuery(event.target.value)}
+          <input type="search" value={query} onChange={(event) => { setQuery(event.target.value); setExpanded(false); }}
             placeholder="Project name, technology or keyword"
             className="mt-2 block w-full rounded-xl border border-slate-700 bg-slate-900 px-4 py-3 text-slate-100 focus:border-cyan-400" />
         </label>
@@ -111,7 +116,7 @@ export const Projects: React.FC<ProjectsProps> = ({ onSelectProjectCaseStudy }) 
           {filteredFeatured.length + filteredOther.length + archive.length} matching entries
         </p>
         {!(filteredFeatured.length || filteredOther.length || archive.length) && (
-          <button className="text-cyan-300 underline" onClick={() => { setActiveFilter('ALL'); setQuery(''); }}>Clear search and filters</button>
+          <button className="text-cyan-300 underline" onClick={() => { setActiveFilter('ALL'); setQuery(''); setExpanded(false); }}>Clear search and filters</button>
         )}
         {filteredFeatured.length > 0 && (
           <div className="space-y-8 mb-16">
@@ -176,13 +181,13 @@ export const Projects: React.FC<ProjectsProps> = ({ onSelectProjectCaseStudy }) 
 
                   {/* Actions */}
                   <div className="pt-6 mt-6 border-t border-slate-800/80 flex items-center justify-between flex-wrap gap-3">
-                    <button
+                    {project.caseStudy && <button
                       onClick={() => onSelectProjectCaseStudy(project)}
                       className="px-4 py-2.5 rounded-xl bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 hover:border-cyan-500/60 text-xs font-mono font-semibold flex items-center space-x-2 transition-all"
                     >
                       <Layers className="w-3.5 h-3.5 text-cyan-400" />
                       <span>View Case Study</span>
-                    </button>
+                    </button>}
 
                     <div className="flex items-center space-x-2">
                       {project.githubUrl && (
@@ -217,17 +222,17 @@ export const Projects: React.FC<ProjectsProps> = ({ onSelectProjectCaseStudy }) 
         )}
 
         {/* Secondary Grid — Experiments & Other Builds */}
-        {filteredOther.length > 0 && <div className="space-y-6">
+        {moreCount > 0 && <div className="space-y-6">
           <div className="flex items-center justify-between border-t border-slate-800 pt-8">
             <div className="flex items-center space-x-2 text-xs font-mono text-slate-400 uppercase tracking-wider">
               <FileCode className="w-3.5 h-3.5 text-amber-400" />
-              <span>EXPERIMENTS & OTHER BUILDS ({filteredOther.length})</span>
+              <span>MORE PROJECTS ({moreCount})</span>
             </div>
 
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {filteredOther.map((exp) => (
+            {visibleCards.map((exp) => (
               <div
                 key={exp.id}
                 className="p-5 rounded-xl bg-slate-900/40 border border-slate-800/80 hover:border-slate-700 hover:bg-slate-900/80 transition-all flex flex-col justify-between space-y-3"
@@ -256,6 +261,9 @@ export const Projects: React.FC<ProjectsProps> = ({ onSelectProjectCaseStudy }) 
                     </span>
                   ))}
                 </div>
+                {exp.caseStudy && exp.problem && exp.solution && (
+                  <button className="text-left text-xs font-semibold text-cyan-300" onClick={() => onSelectProjectCaseStudy({ ...exp, problem: exp.problem!, solution: exp.solution! })}>View Case Study</button>
+                )}
                 {(exp.githubUrl || exp.liveUrl) && <div className="flex gap-4 text-xs font-semibold text-cyan-300">
                   {exp.liveUrl && <a href={exp.liveUrl} target="_blank" rel="noreferrer" aria-label={exp.name + ' demo'}>Open demo ↗</a>}
                   {exp.githubUrl && <a href={exp.githubUrl} target="_blank" rel="noreferrer" aria-label={exp.name + ' repository'}>GitHub ↗</a>}
@@ -263,18 +271,22 @@ export const Projects: React.FC<ProjectsProps> = ({ onSelectProjectCaseStudy }) 
               </div>
             ))}
           </div>
-        </div>}
-        {archive.length > 0 && (
-          <details key={term ? 'search' : 'browse'} open={term ? true : undefined} className="mt-8 rounded-xl border border-slate-800 p-5">
-            <summary className="cursor-pointer font-semibold text-slate-200">More projects ({archive.length})</summary>
+          {visibleNames.length > 0 && (
             <ul className="mt-4 grid gap-3 text-sm text-slate-300 sm:grid-cols-2 lg:grid-cols-3">
-              {archive.map(({ name, url }) => <li key={name}>{url
+              {visibleNames.map(({ name, url }) => <li key={name}>{url
                 ? <a className="text-cyan-300 hover:underline" href={url} target="_blank" rel="noreferrer">{name} ↗</a>
                 : name}</li>)}
             </ul>
-          </details>
-        )}
+          )}
+          {moreCount > 3 && (
+            <button type="button" aria-expanded={expanded} onClick={() => setExpanded(!expanded)}
+              className="rounded-xl border border-cyan-500/40 px-5 py-2.5 text-sm font-semibold text-cyan-300 hover:bg-cyan-500/10">
+              {expanded ? 'Show less' : `Show more (${moreCount - 3})`}
+            </button>
+          )}
+        </div>}
       </div>
     </section>
   );
 };
+

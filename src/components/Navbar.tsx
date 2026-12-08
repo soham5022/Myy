@@ -3,6 +3,15 @@ import { Menu, X, FileText } from 'lucide-react';
 import { PORTFOLIO_DATA } from '../data/portfolio';
 import { GithubIcon, LinkedinIcon } from './Icons';
 
+const navLinks = [
+  { name: 'Home', href: '#home' },
+  { name: 'Projects', href: '#projects' },
+  { name: 'Skills', href: '#skills' },
+  { name: 'About', href: '#about' },
+  { name: 'Journey', href: '#journey' },
+  { name: 'Contact', href: '#contact' },
+];
+
 interface NavbarProps {
   onOpenResume: () => void;
 }
@@ -11,15 +20,6 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
-
-  const navLinks = [
-    { name: 'Home', href: '#home' },
-    { name: 'About', href: '#about' },
-    { name: 'Skills', href: '#skills' },
-    { name: 'Projects', href: '#projects' },
-    { name: 'Journey', href: '#journey' },
-    { name: 'Contact', href: '#contact' },
-  ];
 
   useEffect(() => {
     const handleScroll = () => {
@@ -37,6 +37,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
       }
     };
 
+    handleScroll();
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
@@ -197,3 +198,4 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
     </header>
   );
 };
+
